@@ -1,8 +1,54 @@
 # StarlingX Linux Kernel LTS Wiki Home
 
-- [Linux Kernel Releases Ubuntu Versions](#linux-kernel-releases-ubuntu-versions)
+- [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-versions-ga)
+- [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-versions-hwe)
 
-### Linux Kernel Releases Ubuntu Versions
+## Linux Kernel Releases Ubuntu Versions GA
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "Ubuntu-4.15"
+2019-02-06 04:57:22 +0000 aa07f7d  (tag: Ubuntu-4.15.0-46.49)
+2019-01-29 16:39:15 +0100 ffdd392  (tag: Ubuntu-4.15.0-45.48, origin/master, origin/HEAD, local-hwe)
+2019-01-14 09:38:05 +0000 f162c0d  (tag: Ubuntu-4.15.0-44.47)
+2018-12-06 13:52:12 +0000 9f3c416  (tag: Ubuntu-4.15.0-43.46)
+2018-11-15 17:01:47 -0200 3f1c3bb  (tag: Ubuntu-4.15.0-42.45)
+2018-11-15 13:05:44 -0200 4958b3a  (tag: Ubuntu-4.15.0-41.44)
+2018-11-09 17:29:18 -0200 53e065b  (tag: Ubuntu-4.15.0-40.43)
+2018-10-23 14:44:55 +0000 cd8f1d8  (tag: Ubuntu-4.15.0-39.42)
+2018-10-10 11:20:36 +0200 513f0eb  (tag: Ubuntu-4.15.0-38.41)
+2018-10-02 14:33:09 +0200 5de3e10  (tag: Ubuntu-4.15.0-37.40)
+2018-09-24 16:09:56 +0200 fd01374  (tag: Ubuntu-4.15.0-36.39)
+2018-09-12 11:39:30 +0200 d5bad41  (tag: Ubuntu-4.15.0-35.38)
+2018-08-27 16:45:36 +0200 ffaad0a  (tag: Ubuntu-4.15.0-34.37)
+2018-08-15 14:50:38 +0200 22df153  (tag: Ubuntu-4.15.0-33.36)
+2018-08-09 18:09:26 +0200 4fb41d2  (tag: Ubuntu-4.15.0-32.35)
+2018-08-09 18:09:26 +0200 4636db1  (tag: Ubuntu-4.15.0-32.34)
+2018-08-02 12:53:50 +0200 a89ec63  (tag: Ubuntu-4.15.0-31.33)
+2018-07-26 17:26:41 +0200 8eab2f5  (tag: Ubuntu-4.15.0-30.32)
+2018-07-17 17:20:31 +0200 2fb7216  (tag: Ubuntu-4.15.0-29.31)
+2018-07-12 09:48:40 -0700 a56b5ff  (tag: Ubuntu-4.15.0-28.30)
+2018-07-10 23:55:04 +0000 4ba82c2  (tag: Ubuntu-4.15.0-27.29)
+2018-07-04 17:56:19 +0200 0f736e8  (tag: Ubuntu-4.15.0-26.28)
+2018-07-01 23:14:30 +0000 1de0dc5  (tag: Ubuntu-4.15.0-25.27)
+2018-06-12 18:07:07 +0200 084f3ff  (tag: Ubuntu-4.15.0-24.26)
+2018-05-23 18:56:27 +0200 b7be50f  (tag: Ubuntu-4.15.0-23.25)
+2018-05-14 09:21:12 +0200 9a19547  (tag: Ubuntu-4.15.0-22.24)
+2018-04-30 15:03:20 -0300 a628e8a  (tag: Ubuntu-4.15.0-21.22)
+2018-04-23 23:41:43 -0500 d4174ba  (tag: Ubuntu-4.15.0-20.21)
+2018-04-21 17:17:21 -0500 25d7cdb  (tag: Ubuntu-4.15.0-19.20)
+2018-04-19 18:10:47 -0300 d3c5dfb  (tag: Ubuntu-4.15.0-18.19)
+2018-04-16 14:17:53 -0500 62b0412  (tag: Ubuntu-4.15.0-17.18)
+2018-04-13 15:18:03 -0300 9bdd96d  (tag: Ubuntu-4.15.0-16.17)
+2018-04-04 08:26:46 -0500 9b4816d  (tag: Ubuntu-4.15.0-15.16)
+2018-04-02 16:09:51 -0300 e4a338d3  (tag: Ubuntu-4.15.0-14.15)
+2018-03-16 15:49:01 -0300 6dc5db9  (tag: Ubuntu-4.15.0-13.14)
+2018-03-07 16:00:48 +0100 f02c5a4  (tag: Ubuntu-4.15.0-12.13)
+2018-02-23 08:31:44 -0600 10c9d95  (tag: Ubuntu-4.15.0-11.12)
+2018-02-13 11:34:40 -0600 1221ffa  (tag: Ubuntu-4.15.0-10.11)
+2018-02-08 11:25:18 -0600 005c789  (tag: Ubuntu-4.15.0-9.10)
+```
+
+## Linux Kernel Releases Ubuntu Versions HWE
 
 ```sh
 user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "hwe"
