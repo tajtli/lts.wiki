@@ -5,7 +5,7 @@
 ### Linux Kernel Releases Ubuntu Versions
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "hwe"
+user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "hwe"
 2019-02-12 12:06:25 +0100 8eb0ea3  (tag: Ubuntu-hwe-4.18.0-16.17_18.04.1, origin/hwe)
 2019-02-07 12:10:46 +0100 fd277d0  (tag: Ubuntu-hwe-4.18.0-15.16_18.04.1)
 2019-01-29 16:39:15 +0100 ffdd392  (tag: Ubuntu-4.15.0-45.48, origin/master, origin/HEAD, local-hwe)
