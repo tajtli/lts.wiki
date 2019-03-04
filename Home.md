@@ -1,9 +1,9 @@
 # StarlingX Linux Kernel LTS Wiki Home
 
-- [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-18.04-ga)
-- [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-18.04-hwe)
+- [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-bionic-ga)
+- [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-bionic-hwe)
 
-## Linux Kernel Releases Ubuntu 18.04 GA
+## Linux Kernel Releases Ubuntu Bionic GA
 
 ```sh
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "Ubuntu-4.15"
@@ -48,7 +48,7 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags 
 2018-02-08 11:25:18 -0600 005c789  (tag: Ubuntu-4.15.0-9.10)
 ```
 
-## Linux Kernel Releases Ubuntu 18.04 HWE
+## Linux Kernel Releases Ubuntu Bionic HWE
 
 ```sh
 user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "hwe"
