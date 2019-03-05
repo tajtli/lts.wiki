@@ -48,6 +48,10 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags 
 2018-02-08 11:25:18 -0600 005c789  (tag: Ubuntu-4.15.0-9.10)
 ```
 
+```sh
+user@workstation:~/ubuntu-bionic$ git log Ubuntu-4.15.0-46.49..Ubuntu-4.15.0-41.44 --stat
+```
+
 ## Linux Kernel Releases Ubuntu Bionic HWE
 
 ```sh
@@ -62,4 +66,8 @@ user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pret
 2018-10-25 11:58:29 +0200 59d372d  (tag: Ubuntu-hwe-4.18.0-11.12_18.04.1)
 2018-10-08 14:11:30 -0300 3de9245  (tag: Ubuntu-hwe-4.18.0-9.10_18.04.1)
 2018-09-11 14:47:31 -0300 16f9a35  (tag: Ubuntu-hwe-4.18.0-8.9_18.04.1)
+```
+
+```sh
+user@workstation:~/ubuntu-bionic$ git log Ubuntu-hwe-4.18.0-16.17_18.04.1..Ubuntu-hwe-4.18.0-15.16_18.04.1 --stat
 ```
