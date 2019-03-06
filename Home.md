@@ -85,7 +85,7 @@ user@workstation:~/ubuntu-bionic$ cp -a /usr/share/kernel-package ubuntu-package
 ```
 
 ```sh
-user@workstation:~/ubuntu-bionic$  touch REPORTING-BUGS
+user@workstation:~/ubuntu-bionic$ touch REPORTING-BUGS
 ```
 
 ```sh
