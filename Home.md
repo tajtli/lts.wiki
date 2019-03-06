@@ -101,3 +101,21 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ ls -al ../
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 ```
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0004-StarlingX-Kernel-Threads-iSCSI.patch
+```
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
+Applying: StarlingX: Death of Arbitrary Process Notification
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
+Applying: StarlingX: Kernel Threads Compute CPU Affinity
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
+Applying: StarlingX: Kernel Threads Workqueues IRQs
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0004-StarlingX-Kernel-Threads-iSCSI.patch
+Applying: StarlingX: Kernel Threads iSCSI
+```
