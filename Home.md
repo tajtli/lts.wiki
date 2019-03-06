@@ -71,3 +71,18 @@ user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pret
 ```sh
 user@workstation:~/ubuntu-bionic$ git log Ubuntu-hwe-4.18.0-16.17_18.04.1..Ubuntu-hwe-4.18.0-15.16_18.04.1 --stat
 ```
+
+## Linux Kernel Ubuntu Bionic HWE Build
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
+user@workstation:~/starlingx/kernel/debian/ubuntu$ cd ubuntu-bionic
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git checkout -b origin/hwe origin/hwe
+Branch origin/hwe set up to track remote branch hwe from origin.
+Switched to a new branch 'origin/hwe'
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ cp -a /usr/share/kernel-package ubuntu-package
+```
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe kernel_image kernel_headers
+```
