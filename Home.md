@@ -2,6 +2,7 @@
 
 - [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-bionic-ga)
 - [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-bionic-hwe)
+- [Linux Kernel Ubuntu Bionic HWE Build](#linux-kernel-ubuntu-bionic-hwe-Build)
 
 ## Linux Kernel Releases Ubuntu Bionic GA
 
