@@ -7,7 +7,7 @@
 ## Linux Kernel Releases Ubuntu Bionic GA
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "Ubuntu-4.15"
+user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "Ubuntu-4.15"
 2019-02-06 04:57:22 +0000 aa07f7d  (tag: Ubuntu-4.15.0-46.49)
 2019-01-29 16:39:15 +0100 ffdd392  (tag: Ubuntu-4.15.0-45.48, origin/master, origin/HEAD, local-hwe)
 2019-01-14 09:38:05 +0000 f162c0d  (tag: Ubuntu-4.15.0-44.47)
@@ -76,47 +76,47 @@ user@workstation:~/ubuntu-bionic$ git log Ubuntu-hwe-4.18.0-16.17_18.04.1..Ubunt
 ## Linux Kernel Ubuntu Bionic HWE Build
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
-user@workstation:~/starlingx/kernel/debian/ubuntu$ cd ubuntu-bionic
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git checkout -b origin/hwe origin/hwe
+user@workstation:~/$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
+user@workstation:~/$ cd ubuntu-bionic
+user@workstation:~/ubuntu-bionic$ git checkout -b origin/hwe origin/hwe
 Branch origin/hwe set up to track remote branch hwe from origin.
 Switched to a new branch 'origin/hwe'
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ cp -a /usr/share/kernel-package ubuntu-package
+user@workstation:~/ubuntu-bionic$ cp -a /usr/share/kernel-package ubuntu-package
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$  touch REPORTING-BUGS
+user@workstation:~/ubuntu-bionic$  touch REPORTING-BUGS
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe --overlay-dir=ubuntu-package kernel_image kernel_headers
+user@workstation:~/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
+user@workstation:~/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
+user@workstation:~/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
+user@workstation:~/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0004-StarlingX-Kernel-Threads-iSCSI.patch
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ ls -al ../
+user@workstation:~/ubuntu-bionic$ git am 0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
+Applying: StarlingX: Death of Arbitrary Process Notification
+user@workstation:~/ubuntu-bionic$ git am 0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
+Applying: StarlingX: Kernel Threads Compute CPU Affinity
+user@workstation:~/ubuntu-bionic$ git am 0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
+Applying: StarlingX: Kernel Threads Workqueues IRQs
+user@workstation:~/ubuntu-bionic$ git am 0004-StarlingX-Kernel-Threads-iSCSI.patch
+Applying: StarlingX: Kernel Threads iSCSI
+```
+
+```sh
+user@workstation:~/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe --overlay-dir=ubuntu-package kernel_image kernel_headers
+```
+
+```sh
+user@workstation:~/ubuntu-bionic$ ls -al ../
 -rw-r--r--   1 user user  9319330 mar  6 04:21 linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
 -rw-r--r--   1 user user 53440362 mar  6 04:19 linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
-```
-
-```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ wget https://raw.githubusercontent.com/tajtli/lts/master/starlingx/v4.18/0004-StarlingX-Kernel-Threads-iSCSI.patch
-```
-
-```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0001-StarlingX-Death-of-Arbitrary-Process-Notification.patch
-Applying: StarlingX: Death of Arbitrary Process Notification
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0002-StarlingX-Kernel-Threads-Compute-CPU-Affinity.patch
-Applying: StarlingX: Kernel Threads Compute CPU Affinity
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0003-StarlingX-Kernel-Threads-Workqueues-IRQs.patch
-Applying: StarlingX: Kernel Threads Workqueues IRQs
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git am 0004-StarlingX-Kernel-Threads-iSCSI.patch
-Applying: StarlingX: Kernel Threads iSCSI
+user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
+user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 ```
