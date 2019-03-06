@@ -1,5 +1,13 @@
 Welcome to the Linux Kernel LTS Wiki!
 
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git checkout -b origin/hwe origin/hwe
+Branch origin/hwe set up to track remote branch hwe from origin.
+Switched to a new branch 'origin/hwe'
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ cp -a /usr/share/kernel-package ubuntu-package
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe --overlay-dir=$HOME/ubuntu-package kernel_image kernel_headers
+```
+
 ## Debian Kernel Community
 
 ## StarlingX Maintainer
