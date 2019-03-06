@@ -84,6 +84,10 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ cp -a /usr/shar
 ```
 
 ```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$  touch REPORTING-BUGS
+```
+
+```sh
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom --overlay-dir=ubuntu-package kernel_image kernel_headers
 ```
 
