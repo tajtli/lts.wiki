@@ -96,3 +96,8 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ ls -al ../
 -rw-r--r--   1 user user  9319330 mar  6 04:21 linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
 -rw-r--r--   1 user user 53440362 mar  6 04:19 linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
 ```
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
+```
