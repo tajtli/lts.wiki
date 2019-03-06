@@ -86,3 +86,7 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ cp -a /usr/shar
 ```sh
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe kernel_image kernel_headers
 ```
+
+```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ fakeroot make -j5 deb-pkg LOCALVERSION=-mytest KDEB_PKGVERSION=1
+```
