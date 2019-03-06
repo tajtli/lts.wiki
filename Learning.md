@@ -1,6 +1,8 @@
 Welcome to the Linux Kernel LTS Wiki!
 
 ```sh
+user@workstation:~/starlingx/kernel/debian/ubuntu$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
+user@workstation:~/starlingx/kernel/debian/ubuntu$ cd ubuntu-bionic
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ git checkout -b origin/hwe origin/hwe
 Branch origin/hwe set up to track remote branch hwe from origin.
 Switched to a new branch 'origin/hwe'
