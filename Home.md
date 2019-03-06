@@ -88,9 +88,11 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$  touch REPORTIN
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom --overlay-dir=ubuntu-package kernel_image kernel_headers
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe --overlay-dir=ubuntu-package kernel_image kernel_headers
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ fakeroot make -j5 deb-pkg LOCALVERSION=-mytest KDEB_PKGVERSION=1
+user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ ls -al ../
+-rw-r--r--   1 user user  9319330 mar  6 04:21 linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
+-rw-r--r--   1 user user 53440362 mar  6 04:19 linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb
 ```
