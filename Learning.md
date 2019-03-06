@@ -1,5 +1,9 @@
 Welcome to the Linux Kernel LTS Wiki!
 
+- https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
+- https://help.ubuntu.com/community/Kernel/Compile
+- https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
+
 ```sh
 user@workstation:~/starlingx/kernel/debian/ubuntu$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
 user@workstation:~/starlingx/kernel/debian/ubuntu$ cd ubuntu-bionic
