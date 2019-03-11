@@ -136,7 +136,10 @@ user@workstation:~/starlingx/stx-packaging$ qemu-img create disk.img +30G
 
 ## Virtual Machine Launch
 
-Launch the generated StarlingX based Ubuntu image:
+Launch the generated StarlingX based Ubuntu image, select the following options:
+
+- Language: English
+- Installation Options: Install Custom Ubuntu Server
 
 ```sh
 user@workstation:~/starlingx/stx-packaging$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -boot d -cdrom ubuntu.iso -m 22640
