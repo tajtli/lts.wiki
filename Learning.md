@@ -8,6 +8,67 @@ Welcome to the Linux Kernel LTS Wiki!
 user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEVEL=`getconf _NPROCESSORS_ONLN` fakeroot make-kpkg --initrd --append-to-version=-custom-hwe --overlay-dir=$HOME/ubuntu-package kernel_image kernel_headers
 ```
 
+## Iso Generation
+
+```sh
+$ git clone https://github.com/VictorRodriguez/stx-packaging.git
+```
+
+```sh
+$ cd stx-packaging
+```
+
+```sh
+$ make package
+```
+
+```sh
+$ wget http://releases.ubuntu.com/18.04.2/ubuntu-18.04.2-live-server-amd64.iso
+```
+
+```sh
+$ $ qemu-img create disk.img +30G
+```
+
+```sh
+$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -boot d -cdrom ubuntu.iso -m 22640
+```
+
+```sh
+$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -m 22640
+```
+
+```sh
+user@workstation:~/starlingx/stx-packaging$ dpkg -c linuxbuilder/DEBS/fm-common-dev_0.0-1_amd64.deb 
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/local/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/local/lib/
+-rw-r--r-- root/root    259848 2019-03-11 08:46 ./usr/local/lib/libfmcommon.so.1.0
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/local/include/
+-rw-r--r-- root/root       620 2019-03-11 08:46 ./usr/local/include/fmThread.h
+-rw-r--r-- root/root      9067 2019-03-11 08:46 ./usr/local/include/fmAPI.h
+-rw-r--r-- root/root       977 2019-03-11 08:46 ./usr/local/include/fmDbAPI.h
+-rw-r--r-- root/root       315 2019-03-11 08:46 ./usr/local/include/fmConfig.h
+-rw-r--r-- root/root      1567 2019-03-11 08:46 ./usr/local/include/fmLog.h
+-rw-r--r-- root/root      2106 2019-03-11 08:46 ./usr/local/include/fmAlarm.h
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/local/bin/
+-rwxr-xr-x root/root     14656 2019-03-11 08:46 ./usr/local/bin/fmClientCli
+-rwxr-xr-x root/root      6766 2019-03-11 08:46 ./usr/local/bin/fm_db_sync_event_suppression.py
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/share/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/share/doc/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./usr/share/doc/fm-common-dev/
+-rw-r--r-- root/root       222 2019-03-11 08:46 ./usr/share/doc/fm-common-dev/README.Debian
+-rw-r--r-- root/root     13211 2019-03-11 08:46 ./usr/share/doc/fm-common-dev/copyright
+-rw-r--r-- root/root       175 2019-03-11 08:46 ./usr/share/doc/fm-common-dev/changelog.Debian.gz
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./opt/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./opt/deploy/
+drwxr-xr-x root/root         0 2019-03-11 08:46 ./opt/deploy/cgcs_doc/
+-rw-r--r-- root/root      2106 2019-03-11 08:46 ./opt/deploy/cgcs_doc/fmAlarm.h
+lrwxrwxrwx root/root         0 2019-03-11 08:46 ./usr/local/lib/libfmcommon.so -> libfmcommon.so.1.0
+lrwxrwxrwx root/root         0 2019-03-11 08:46 ./usr/local/lib/libfmcommon.so.1 -> libfmcommon.so.1.0
+```
+
 ## Debian Kernel Community
 
 ## StarlingX Maintainer
