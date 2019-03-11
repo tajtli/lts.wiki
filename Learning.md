@@ -11,31 +11,37 @@ user@workstation:~/starlingx/kernel/debian/ubuntu/ubuntu-bionic$ CONCURRENCY_LEV
 ## Iso Generation
 
 ```sh
-$ git clone https://github.com/VictorRodriguez/stx-packaging.git
+user@workstation:~/starlingx$ git clone https://github.com/VictorRodriguez/stx-packaging.git
 ```
 
 ```sh
-$ cd stx-packaging
+user@workstation:~/starlingx$ cd stx-packaging
 ```
 
 ```sh
-$ make package
+user@workstation:~/starlingx/stx-packaging$ git checkout -b origin/poc_fullbuild_option_2 origin/poc_fullbuild_option_2
+Branch origin/poc_fullbuild_option_2 set up to track remote branch poc_fullbuild_option_2 from origin.
+Switched to a new branch 'origin/poc_fullbuild_option_2'
 ```
 
 ```sh
-$ wget http://releases.ubuntu.com/18.04.2/ubuntu-18.04.2-live-server-amd64.iso
+user@workstation:~/starlingx/stx-packaging$ make package
 ```
 
 ```sh
-$ $ qemu-img create disk.img +30G
+user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/18.04.2/ubuntu-18.04.2-live-server-amd64.iso
 ```
 
 ```sh
-$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -boot d -cdrom ubuntu.iso -m 22640
+user@workstation:~/starlingx/stx-packaging$ qemu-img create disk.img +30G
 ```
 
 ```sh
-$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -m 22640
+user@workstation:~/starlingx/stx-packaging$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -boot d -cdrom ubuntu.iso -m 22640
+```
+
+```sh
+user@workstation:~/starlingx/stx-packaging$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -m 22640
 ```
 
 ```sh
