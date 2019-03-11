@@ -96,7 +96,7 @@ Download the Ubuntu base ISO image (e.g. ubuntu-16.04.6-server-amd64.iso):
 user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 ```
 
-Ubuntu 18.04.2 is not working
+ISO image ubuntu-18.04.2-live-server-amd64.iso is not working
 
 ```sh
 user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/18.04.2/ubuntu-18.04.2-live-server-amd64.iso
@@ -126,7 +126,7 @@ d-i pkgsel/updatedb boolean true
 Create the StarlingX Ubuntu based ISO image specifying the downloaded Ubuntu Base ISO:
 
 ```sh
-user@workstation:~/starlingx/stx-packaging$ make iso ISO_TEMPLATE=ubuntu-18.04.2-live-server-amd64.iso
+user@workstation:~/starlingx/stx-packaging$ make iso ISO_TEMPLATE=ubuntu-16.04.6-server-amd64.iso
 ```
 
 Check the StarlingX Ubuntu based ISO image has been created:
