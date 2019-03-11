@@ -90,7 +90,13 @@ lrwxrwxrwx root/root         0 2019-03-11 08:46 ./usr/local/lib/libfmcommon.so.1
 
 ## Ubuntu Base ISO
 
-Download the Ubuntu base ISO image (e.g. ubuntu-18.04.2-live-server-amd64.iso):
+Download the Ubuntu base ISO image (e.g. ubuntu-16.04.6-server-amd64.iso):
+
+```sh
+user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
+```
+
+Ubuntu 18.04.2 is not working
 
 ```sh
 user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/18.04.2/ubuntu-18.04.2-live-server-amd64.iso
