@@ -98,6 +98,25 @@ user@workstation:~/starlingx/stx-packaging$ wget http://releases.ubuntu.com/18.0
 
 ## StarlingX Ubuntu Based Image Creation
 
+Make sure the following patch is applied under linuxbuilder repository:
+
+```sh
+user@workstation:~/starlingx/stx-packaging/linuxbuilder$ git diff
+diff --git a/src/create-ubuntu-iso.sh b/src/create-ubuntu-iso.sh
+index 083d51b..9920552 100755
+--- a/src/create-ubuntu-iso.sh
++++ b/src/create-ubuntu-iso.sh
+@@ -86,7 +86,7 @@ tasksel tasksel/first multiselect Basic Ubuntu server
+d-i pkgsel/update-policy select none
+d-i pkgsel/updatedb boolean true
+#Install extra debian packages
+-d-i preseed/late_command string in-target dpkg -i$(for deb in $(ls $DEB_PATH/*.deb); do \
++d-i preseed/late_command string in-target dpkg -i$(for deb in $(ls $DEB_PATH/*.deb | sed 's|^.*/||'); do \
+  printf " /media/cdrom/pool/extras/$deb";\
+  done)
+#Finish installation
+```
+
 Create the StarlingX Ubuntu based ISO image specifying the downloaded Ubuntu Base ISO:
 
 ```sh
