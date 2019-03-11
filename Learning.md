@@ -25,6 +25,14 @@ Switched to a new branch 'origin/poc_fullbuild_option_2'
 ```
 
 ```sh
+user@workstation:~/starlingx/stx-packaging$ ./setup.sh 
+Cloning into 'autodeb'...
+Cloning into 'linuxbuilder'...
+Cloning into 'x.stx-upstream'...
+Cloning into 'x.stx-fault'...
+```
+
+```sh
 user@workstation:~/starlingx/stx-packaging$ make package
 ```
 
