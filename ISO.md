@@ -141,6 +141,8 @@ Launch the generated StarlingX based Ubuntu image, select the following options:
 - Language: English
 - Installation Options: Install Custom Ubuntu Server
 
+Installation of fm-common is failing due to missing packages:
+
 ```sh
 user@workstation:~/starlingx/stx-packaging$ qemu-system-x86_64 -enable-kvm -machine accel=kvm -hda disk.img -boot d -cdrom ubuntu.iso -m 22640
 ```
