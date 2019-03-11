@@ -134,7 +134,7 @@ Create a QEMU disk:
 user@workstation:~/starlingx/stx-packaging$ qemu-img create disk.img +30G
 ```
 
-# Virtual Machine Launch
+## Virtual Machine Launch
 
 Launch the generated StarlingX based Ubuntu image:
 
