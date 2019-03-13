@@ -129,6 +129,10 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 
 ## Linux Kernel Ubuntu Bionic GA Build Source
 
+## References
+
+- [Ubuntu Package Repository Linux-Source](https://packages.ubuntu.com/search?keywords=linux-source&searchon=names)
+
 ### Debuild
 
 > GA = General Availability
