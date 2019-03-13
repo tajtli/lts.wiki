@@ -2,7 +2,8 @@
 
 - [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-bionic-ga)
 - [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-bionic-hwe)
-- [Linux Kernel Ubuntu Bionic HWE Build](#linux-kernel-ubuntu-bionic-hwe-Build)
+- [Linux Kernel Ubuntu Bionic HWE Build Git](#linux-kernel-ubuntu-bionic-hwe-build-git)
+- [Linux Kernel Ubuntu Bionic HWE Build Source](#linux-kernel-ubuntu-bionic-hwe-build-source)
 
 ## Linux Kernel Releases Ubuntu Bionic GA
 
@@ -135,5 +136,9 @@ to retrieve the latest (possibly unreleased) updates to the package.
 Need to get 168 MB of source archives.
 Get:1 http://archive.ubuntu.com/ubuntu xenial-updates/main linux-hwe 4.15.0-46.49~16.04.1 (dsc) [6 511 B]
 Get:2 http://archive.ubuntu.com/ubuntu xenial-updates/main linux-hwe 4.15.0-46.49~16.04.1 (tar) [158 MB]
+```
 
+```sh
+user@workstation:~/starlingx/kernel/ubuntu$ ls
+linux-hwe-4.15.0  linux-hwe_4.15.0-46.49~16.04.1.diff.gz  linux-hwe_4.15.0-46.49~16.04.1.dsc  linux-hwe_4.15.0.orig.tar.gz
 ```
