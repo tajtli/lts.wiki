@@ -3,7 +3,7 @@
 - [Linux Kernel Releases Ubuntu Versions GA](#linux-kernel-releases-ubuntu-bionic-ga)
 - [Linux Kernel Releases Ubuntu Versions HWE](#linux-kernel-releases-ubuntu-bionic-hwe)
 - [Linux Kernel Ubuntu Bionic HWE Build Git](#linux-kernel-ubuntu-bionic-hwe-build-git)
-- [Linux Kernel Ubuntu Bionic HWE Build Source](#linux-kernel-ubuntu-bionic-hwe-build-source)
+- [Linux Kernel Ubuntu Bionic GA Build Source](#linux-kernel-ubuntu-bionic-ga-build-source)
 
 ## Linux Kernel Releases Ubuntu Bionic GA
 
@@ -56,6 +56,9 @@ user@workstation:~/ubuntu-bionic$ git log Ubuntu-4.15.0-46.49..Ubuntu-4.15.0-41.
 
 ## Linux Kernel Releases Ubuntu Bionic HWE
 
+> HWE -eq Hardware Enablement
+> Based in Linux Kernel v4.18
+
 ```sh
 user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pretty=format:'%ai %h %d' | grep "hwe"
 2019-02-12 12:06:25 +0100 8eb0ea3  (tag: Ubuntu-hwe-4.18.0-16.17_18.04.1, origin/hwe)
@@ -75,6 +78,8 @@ user@workstation:~/ubuntu-bionic$ git log Ubuntu-hwe-4.18.0-16.17_18.04.1..Ubunt
 ```
 
 ## Linux Kernel Ubuntu Bionic HWE Build Git
+
+> HWE = Hardware Enablement
 
 ```sh
 user@workstation:~/$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
@@ -122,7 +127,12 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-h
 user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 ```
 
-## Linux Kernel Ubuntu Bionic HWE Build Source
+## Linux Kernel Ubuntu Bionic GA Build Source
+
+> GA = General Availability
+> Based in Linux Kernel v4.15
+
+Linux Kernel v4.18 is not available through Ubuntu source repositories, at least, in our initial learning phase.
 
 ```sh
 user@workstation:~/$ sudo apt-get install build-essential
