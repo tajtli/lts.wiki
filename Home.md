@@ -146,3 +146,41 @@ Get:2 http://archive.ubuntu.com/ubuntu xenial-updates/main linux-hwe 4.15.0-46.4
 user@workstation:~/starlingx/kernel/ubuntu$ ls
 linux-hwe-4.15.0  linux-hwe_4.15.0-46.49~16.04.1.diff.gz  linux-hwe_4.15.0-46.49~16.04.1.dsc  linux-hwe_4.15.0.orig.tar.gz
 ```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu$ cd linux-hwe-4.15.0/
+```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ ls
+arch   certs    CREDITS  debian      debian.master  drivers      firmware  include  ipc     Kconfig  lib          Makefile  net     samples  security        sound  tools   usr   zfs
+block  COPYING  crypto   debian.hwe  Documentation  dropped.txt  fs        init     Kbuild  kernel   MAINTAINERS  mm        README  scripts  snapcraft.yaml  spl    ubuntu  virt
+```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo apt-get build-dep linux-source-4.15.0                                                                                       
+Reading package lists... Done
+Picking 'linux-hwe' as source package instead of 'linux-source-4.15.0'
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  linux-headers-4.15.0-43 linux-headers-4.15.0-43-generic linux-image-4.15.0-43-generic linux-image-4.15.0-45-generic linux-modules-4.15.0-43-generic linux-modules-4.15.0-45-generic
+  linux-modules-extra-4.15.0-43-generic linux-modules-extra-4.15.0-45-generic
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  asciidoc binutils-dev docutils-common fonts-font-awesome libaudit-dev libdw-dev libdw1 libelf-dev libiberty-dev libjs-modernizr liblzma-dev libnewt-dev libpci-dev libpng12-dev
+  libslang2-dev libtool libudev-dev libunwind-dev libunwind8-dev makedumpfile python-alabaster python-docutils python-jinja2 python-markupsafe python-pygments python-roman python-sphinx
+  python-sphinx-rtd-theme sphinx-common sphinx-rtd-theme-common transfig
+The following packages will be upgraded:
+  libudev1 udev
+2 upgraded, 31 newly installed, 0 to remove and 8 not upgraded.
+Need to get 9 490 kB of archives.
+After this operation, 47.0 MB of additional disk space will be used.
+Do you want to continue? [Y/n] 
+...
+```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo debuild -b -uc -us
+```
