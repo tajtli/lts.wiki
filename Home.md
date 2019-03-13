@@ -204,21 +204,30 @@ user@workstation:~/starlingx/kernel/ubuntu$ sudo pbuilder --build linux-hwe_4.15
 ```
 
 ```sh
-user@workstation:~/starlingx/kernel/ubuntu/bc$ ls -la /var/cache/pbuilder/result/
-total 696
-drwxr-xr-x 2 root root   4096 mar 13 07:32 .
-drwxr-xr-x 9 root root   4096 mar 13 07:30 ..
--rw-r--r-- 1 user user   1589 mar 13 07:32 bc_1.06.95-9build1_amd64.changes
--rw-r--r-- 1 user user  87534 mar 13 07:32 bc_1.06.95-9build1_amd64.deb
--rw-r--r-- 1 user user  23304 mar 13 07:32 bc_1.06.95-9build1.debian.tar.xz
--rw-r--r-- 1 user user   1021 mar 13 07:32 bc_1.06.95-9build1.dsc
--rw-r--r-- 1 user user 360521 dic 21  2009 bc_1.06.95.orig.tar.gz
--rw-r--r-- 1 user user  51370 mar 13 07:32 dc_1.06.95-9build1_amd64.deb
--rw-r--r-- 1 user user   1524 mar 13 04:38 fm-common_0.0-1_amd64.changes
--rw-rw-r-- 1 user user   5332 mar 13 04:38 fm-common_0.0-1.debian.tar.xz
--rw-rw-r-- 1 user user    877 mar 13 04:38 fm-common_0.0-1.dsc
--rw-rw-r-- 1 user user  50670 mar 13 04:37 fm-common_0.0.orig.tar.gz
--rw-r--r-- 1 user user  93928 mar 13 04:38 fm-common-dev_0.0-1_amd64.deb
+user@workstation:~/starlingx/kernel/ubuntu$ ls -la /var/cache/pbuilder/result/linux-*
+-rw-r--r-- 1 user user    767540 mar 13 08:27 /var/cache/pbuilder/result/linux-buildinfo-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user    767578 mar 13 08:30 /var/cache/pbuilder/result/linux-buildinfo-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user    180478 mar 13 08:27 /var/cache/pbuilder/result/linux-cloud-tools-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user    180484 mar 13 08:30 /var/cache/pbuilder/result/linux-cloud-tools-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user  11122642 mar 13 08:24 /var/cache/pbuilder/result/linux-headers-4.15.0-46_4.15.0-46.49~16.04.1_all.deb
+-rw-r--r-- 1 user user   1282938 mar 13 08:27 /var/cache/pbuilder/result/linux-headers-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user   1284074 mar 13 08:30 /var/cache/pbuilder/result/linux-headers-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user     41120 mar 13 08:32 /var/cache/pbuilder/result/linux-hwe_4.15.0-46.49~16.04.1_amd64.changes
+-rw-r--r-- 1 user user  15807806 mar 13 08:30 /var/cache/pbuilder/result/linux-hwe_4.15.0-46.49~16.04.1_amd64.tar.gz
+-rw-r--r-- 1 user user  10737653 mar 13 07:39 /var/cache/pbuilder/result/linux-hwe_4.15.0-46.49~16.04.1.diff.gz
+-rw-r--r-- 1 user user      5936 mar 13 07:39 /var/cache/pbuilder/result/linux-hwe_4.15.0-46.49~16.04.1.dsc
+-rw-r--r-- 1 user user 157656459 jun 18  2018 /var/cache/pbuilder/result/linux-hwe_4.15.0.orig.tar.gz
+-rw-r--r-- 1 user user    195982 mar 13 08:24 /var/cache/pbuilder/result/linux-hwe-cloud-tools-4.15.0-46_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user   4202782 mar 13 08:24 /var/cache/pbuilder/result/linux-hwe-tools-4.15.0-46_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user       942 mar 13 08:32 /var/cache/pbuilder/result/linux-hwe-udebs-generic_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r-- 1 user user   8046570 mar 13 08:25 /var/cache/pbuilder/result/linux-image-unsigned-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user   8096656 mar 13 08:28 /var/cache/pbuilder/result/linux-image-unsigned-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user  12927278 mar 13 08:26 /var/cache/pbuilder/result/linux-modules-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user  45144884 mar 13 08:30 /var/cache/pbuilder/result/linux-modules-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user  32482932 mar 13 08:27 /var/cache/pbuilder/result/linux-modules-extra-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user    180606 mar 13 08:24 /var/cache/pbuilder/result/linux-source-4.15.0_4.15.0-46.49~16.04.1_all.deb
+-rw-r--r-- 1 user user    180556 mar 13 08:27 /var/cache/pbuilder/result/linux-tools-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r-- 1 user user    180588 mar 13 08:30 /var/cache/pbuilder/result/linux-tools-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
 ```
 
 ### Debuild
