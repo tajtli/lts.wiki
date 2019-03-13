@@ -140,7 +140,7 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 ## Setup
 
 ```sh
-Am I missing a step to add Ubuntu APT Source repository? 
+Am we missing a step to add Ubuntu APT Source repository? 
 ```
 
 ```sh
@@ -183,22 +183,6 @@ I: pbuilder-time-stamp: 1552478906
 I: Building the build environment
 I: running debootstrap
 ...
-I: installing dummy policy-rc.d
-Get:1 file:/usr/local/mydebs ./ InRelease
-Ign:1 file:/usr/local/mydebs ./ InRelease
-Get:2 file:/usr/local/mydebs ./ Release
-Ign:2 file:/usr/local/mydebs ./ Release
-Get:3 file:/usr/local/mydebs ./ Packages
-Ign:3 file:/usr/local/mydebs ./ Packages
-Get:3 file:/usr/local/mydebs ./ Packages
-Ign:3 file:/usr/local/mydebs ./ Packages
-Get:3 file:/usr/local/mydebs ./ Packages
-Ign:3 file:/usr/local/mydebs ./ Packages
-Get:3 file:/usr/local/mydebs ./ Packages
-Ign:3 file:/usr/local/mydebs ./ Packages
-Get:3 file:/usr/local/mydebs ./ Packages
-Ign:3 file:/usr/local/mydebs ./ Packages
-Get:3 file:/usr/local/mydebs ./ Packages
 Err:3 file:/usr/local/mydebs ./ Packages
   File not found - /usr/local/mydebs/./Packages (2: No such file or directory)
 Get:4 http://mx.archive.ubuntu.com/ubuntu xenial InRelease [247 kB]
@@ -206,10 +190,7 @@ Fetched 247 kB in 1s (150 kB/s)
 Reading package lists...
 E: Failed to fetch file:/usr/local/mydebs/./Packages  File not found - /usr/local/mydebs/./Packages (2: No such file or directory)
 E: Some index files failed to download. They have been ignored, or old ones used instead.
-I: unmounting /usr/local/mydebs/ filesystem
-I: unmounting dev/pts filesystem
-I: unmounting run/shm filesystem
-I: unmounting proc filesystem
+...
 I: cleaning the build env 
 I: removing directory /var/cache/pbuilder/build/19596 and its subdirectories
 ```
@@ -295,7 +276,8 @@ drwxrwxr-x 10 user user      4096 mar 13 04:18 ..
 -rw-r--r--  1 root root    697298 mar 13 05:56 fs-secondary-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
 -rw-r--r--  1 root root    430880 mar 13 05:56 input-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
 -rw-r--r--  1 root root     61916 mar 13 05:56 ipmi-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
--rw-r--r--  1 root root    210146 mar 13 05:56 irda-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    210146 mar 13 05:56 irda-module
+Linux Kernel Ubuntu Bionic GA Build Sources-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
 -rw-r--r--  1 root root   8866422 mar 13 05:56 kernel-image-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
 -rw-r--r--  1 root root    387400 mar 13 05:52 linux-buildinfo-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
 -rw-r--r--  1 root root    387436 mar 13 05:55 linux-buildinfo-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
