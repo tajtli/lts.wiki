@@ -204,3 +204,69 @@ Do you want to continue? [Y/n]
 ```sh
 user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo debuild -b -uc -us
 ```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ ls -al ../                                                                                                                       
+total 329616
+drwxrwxr-x  3 user user     12288 mar 13 05:56 .
+drwxrwxr-x 10 user user      4096 mar 13 04:18 ..
+-rw-r--r--  1 root root    363952 mar 13 05:56 block-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    321664 mar 13 05:56 crypto-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root      4236 mar 13 05:56 fat-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     13548 mar 13 05:56 fb-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     65240 mar 13 05:56 firewire-core-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     34376 mar 13 05:56 floppy-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root   1329830 mar 13 05:56 fs-core-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    697298 mar 13 05:56 fs-secondary-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    430880 mar 13 05:56 input-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     61916 mar 13 05:56 ipmi-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    210146 mar 13 05:56 irda-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root   8866422 mar 13 05:56 kernel-image-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    387400 mar 13 05:52 linux-buildinfo-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    387436 mar 13 05:55 linux-buildinfo-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    180506 mar 13 05:52 linux-cloud-tools-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    180514 mar 13 05:55 linux-cloud-tools-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root  11206554 mar 13 05:49 linux-headers-4.15.0-46_4.15.0-46.49~16.04.1_all.deb
+-rw-r--r--  1 root root   1240962 mar 13 05:52 linux-headers-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root   1241384 mar 13 05:55 linux-headers-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+drwxr-xr-x 30 root root      4096 mar 13 05:50 linux-hwe-4.15.0
+-rw-r--r--  1 user user   3536118 mar 13 05:57 linux-hwe_4.15.0-46.49~16.04.1_amd64.build
+-rw-r--r--  1 root root     40535 mar 13 05:56 linux-hwe_4.15.0-46.49~16.04.1_amd64.changes
+-rw-r--r--  1 root root  15876687 mar 13 05:55 linux-hwe_4.15.0-46.49~16.04.1_amd64.tar.gz
+-rw-r--r--  1 root root  10737653 feb 15 06:18 linux-hwe_4.15.0-46.49~16.04.1.diff.gz
+-rw-r--r--  1 root root      6511 feb 15 06:18 linux-hwe_4.15.0-46.49~16.04.1.dsc
+-rw-r--r--  1 root root 157656459 jun 18  2018 linux-hwe_4.15.0.orig.tar.gz
+-rw-r--r--  1 root root    196774 mar 13 05:49 linux-hwe-cloud-tools-4.15.0-46_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root   4203416 mar 13 05:49 linux-hwe-tools-4.15.0-46_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root       938 mar 13 05:56 linux-hwe-udebs-generic_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root   8080886 mar 13 05:50 linux-image-unsigned-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root   8133492 mar 13 05:53 linux-image-unsigned-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root  12993868 mar 13 05:51 linux-modules-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root  45400310 mar 13 05:55 linux-modules-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root  32710438 mar 13 05:52 linux-modules-extra-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    180620 mar 13 05:49 linux-source-4.15.0_4.15.0-46.49~16.04.1_all.deb
+-rw-r--r--  1 root root    180568 mar 13 05:52 linux-tools-4.15.0-46-generic_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    180588 mar 13 05:55 linux-tools-4.15.0-46-lowlatency_4.15.0-46.49~16.04.1_amd64.deb
+-rw-r--r--  1 root root    284708 mar 13 05:56 md-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    205952 mar 13 05:56 message-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     58388 mar 13 05:56 mouse-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     18226 mar 13 05:56 multipath-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    511256 mar 13 05:56 nfs-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root   4574692 mar 13 05:56 nic-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    143616 mar 13 05:56 nic-pcmcia-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    545212 mar 13 05:56 nic-shared-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    315596 mar 13 05:56 nic-usb-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     31586 mar 13 05:56 parport-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    122080 mar 13 05:56 pata-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     63344 mar 13 05:56 pcmcia-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     66128 mar 13 05:56 pcmcia-storage-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root      8652 mar 13 05:56 plip-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     25010 mar 13 05:56 ppp-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     95334 mar 13 05:56 sata-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root   2532736 mar 13 05:56 scsi-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     92254 mar 13 05:56 serial-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     50004 mar 13 05:56 storage-core-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    139228 mar 13 05:56 usb-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root    112172 mar 13 05:56 virtio-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+-rw-r--r--  1 root root     25752 mar 13 05:56 vlan-modules-4.15.0-46-generic-di_4.15.0-46.49~16.04.1_amd64.udeb
+```
