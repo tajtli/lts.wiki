@@ -136,6 +136,11 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 ### Pbuilder
 
 ```sh
+user@workstation:~$ sudo apt install ubuntu-dev-tools
+user@workstation:~$ sudo apt-get install devscripts pbuilder dh-make fakeroot debian-archive-keyring
+```
+
+```sh
 user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo pbuilder create
 I: Distribution is xenial.
 I: Current time: Wed Mar 13 06:08:26 CST 2019
