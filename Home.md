@@ -135,6 +135,10 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 Linux Kernel v4.18 is not available through Ubuntu source repositories, at least, in our initial learning phase.
 
 ```sh
+Am I missing a step to add Ubuntu APT Source repository? 
+```
+
+```sh
 user@workstation:~/$ sudo apt-get install build-essential
 ```
 
