@@ -73,7 +73,7 @@ user@workstation:~/ubuntu-bionic$ git log --tags --simplify-by-decoration --pret
 user@workstation:~/ubuntu-bionic$ git log Ubuntu-hwe-4.18.0-16.17_18.04.1..Ubuntu-hwe-4.18.0-15.16_18.04.1 --stat
 ```
 
-## Linux Kernel Ubuntu Bionic HWE Build
+## Linux Kernel Ubuntu Bionic HWE Build Git
 
 ```sh
 user@workstation:~/$ git clone git://kernel.ubuntu.com/ubuntu/ubuntu-bionic.git
@@ -119,4 +119,21 @@ user@workstation:~/ubuntu-bionic$ ls -al ../
 ```sh
 user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
+```
+
+## Linux Kernel Ubuntu Bionic HWE Build Sources
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu$ sudo apt-get source linux-source-4.15.0
+Reading package lists... Done
+Picking 'linux-hwe' as source package instead of 'linux-source-4.15.0'
+NOTICE: 'linux-hwe' packaging is maintained in the 'Git' version control system at:
+git://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/xenial -b hwe
+Please use:
+git clone git://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/xenial -b hwe
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 168 MB of source archives.
+Get:1 http://archive.ubuntu.com/ubuntu xenial-updates/main linux-hwe 4.15.0-46.49~16.04.1 (dsc) [6 511 B]
+Get:2 http://archive.ubuntu.com/ubuntu xenial-updates/main linux-hwe 4.15.0-46.49~16.04.1 (tar) [158 MB]
+
 ```
