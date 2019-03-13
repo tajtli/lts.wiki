@@ -122,7 +122,7 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-headers-4.18.20-custom-h
 user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe+_4.18.20-custom-hwe+-10.00.Custom_amd64.deb 
 ```
 
-## Linux Kernel Ubuntu Bionic HWE Build Sources
+## Linux Kernel Ubuntu Bionic HWE Build Source
 
 ```sh
 user@workstation:~/$ sudo apt-get install build-essential
