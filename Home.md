@@ -133,6 +133,173 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 
 - [Ubuntu Package Repository Linux-Source](https://packages.ubuntu.com/search?keywords=linux-source&searchon=names)
 
+### Pbuilder
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo pbuilder create
+I: Distribution is xenial.
+I: Current time: Wed Mar 13 06:08:26 CST 2019
+I: pbuilder-time-stamp: 1552478906
+I: Building the build environment
+I: running debootstrap
+...
+I: installing dummy policy-rc.d
+Get:1 file:/usr/local/mydebs ./ InRelease
+Ign:1 file:/usr/local/mydebs ./ InRelease
+Get:2 file:/usr/local/mydebs ./ Release
+Ign:2 file:/usr/local/mydebs ./ Release
+Get:3 file:/usr/local/mydebs ./ Packages
+Ign:3 file:/usr/local/mydebs ./ Packages
+Get:3 file:/usr/local/mydebs ./ Packages
+Ign:3 file:/usr/local/mydebs ./ Packages
+Get:3 file:/usr/local/mydebs ./ Packages
+Ign:3 file:/usr/local/mydebs ./ Packages
+Get:3 file:/usr/local/mydebs ./ Packages
+Ign:3 file:/usr/local/mydebs ./ Packages
+Get:3 file:/usr/local/mydebs ./ Packages
+Ign:3 file:/usr/local/mydebs ./ Packages
+Get:3 file:/usr/local/mydebs ./ Packages
+Err:3 file:/usr/local/mydebs ./ Packages
+  File not found - /usr/local/mydebs/./Packages (2: No such file or directory)
+Get:4 http://mx.archive.ubuntu.com/ubuntu xenial InRelease [247 kB]
+Fetched 247 kB in 1s (150 kB/s)
+Reading package lists...
+E: Failed to fetch file:/usr/local/mydebs/./Packages  File not found - /usr/local/mydebs/./Packages (2: No such file or directory)
+E: Some index files failed to download. They have been ignored, or old ones used instead.
+I: unmounting /usr/local/mydebs/ filesystem
+I: unmounting dev/pts filesystem
+I: unmounting run/shm filesystem
+I: unmounting proc filesystem
+I: cleaning the build env 
+I: removing directory /var/cache/pbuilder/build/19596 and its subdirectories
+```
+
+```sh
+user@workstation:~/starlingx/kernel/ubuntu/linux-hwe-4.15.0$ sudo pbuilder --update
+```
+
+```
+user@workstation:~/starlingx/kernel/ubuntu$ sudo pbuilder --build linux-hwe_4.15.0-46.49~16.04.1.dsc
+I: using fakeroot in build.
+I: pbuilder: network access will be disabled during build
+I: Current time: Wed Mar 13 06:34:34 CST 2019
+I: pbuilder-time-stamp: 1552480474
+I: Building the build Environment
+I: extracting base tarball [/var/cache/pbuilder/base.tgz]
+I: copying local configuration
+W: No local /etc/mailname to copy, relying on /var/cache/pbuilder/build/7504/etc/mailname to be correct
+I: mounting /proc filesystem
+I: mounting /run/shm filesystem
+I: mounting /dev/pts filesystem
+I: Mounting /usr/local/mydebs/
+I: policy-rc.d already exists
+W: no hooks of type H found -- ignoring
+I: Obtaining the cached apt archive contents
+I: Installing the build-deps
+I: user script /var/cache/pbuilder/build/7504/tmp/hooks/D70results starting
+dpkg-scanpackages: info: Wrote 0 entries to output Packages file.
+Get:1 http://mx.archive.ubuntu.com/ubuntu xenial InRelease [247 kB]
+Fetched 247 kB in 1s (137 kB/s)    
+Reading package lists... Done
+I: user script /var/cache/pbuilder/build/7504/tmp/hooks/D70results finished
+ -> Attempting to satisfy build-dependencies
+ -> Creating pbuilder-satisfydepends-dummy package
+Package: pbuilder-satisfydepends-dummy
+Version: 0.invalid.0
+Architecture: amd64
+Maintainer: Debian Pbuilder Team <pbuilder-maint@lists.alioth.debian.org>
+Description: Dummy package to satisfy dependencies with aptitude - created by pbuilder
+ This package was created automatically by pbuilder to satisfy the
+ build-dependencies of the package being currently built.
+Depends: debhelper (>= 9), dh-systemd, cpio, kernel-wedge, kmod, makedumpfile, libelf-dev, libnewt-dev, libiberty-dev, rsync, libdw-dev, libpci-dev, pkg-config, flex, bison, libunwind8-dev, 
+liblzma-dev, openssl, libssl-dev, libaudit-dev, bc, python-dev, gawk, libudev-dev, autoconf, automake, libtool, uuid-dev, binutils-dev, libnuma-dev, xmlto, docbook-utils, ghostscript, transf
+ig, bzip2, sharutils, asciidoc, python-sphinx, python-sphinx-rtd-theme
+dpkg-deb: building package 'pbuilder-satisfydepends-dummy' in '/tmp/satisfydepends-aptitude/pbuilder-satisfydepends-dummy.deb'.
+Selecting previously unselected package pbuilder-satisfydepends-dummy.
+(Reading database ... 12237 files and directories currently installed.)
+Preparing to unpack .../pbuilder-satisfydepends-dummy.deb ...
+Unpacking pbuilder-satisfydepends-dummy (0.invalid.0) ...
+dpkg: pbuilder-satisfydepends-dummy: dependency problems, but configuring anyway as you requested:
+ pbuilder-satisfydepends-dummy depends on debhelper (>= 9); however:
+  Package debhelper is not installed.
+ pbuilder-satisfydepends-dummy depends on dh-systemd; however:
+  Package dh-systemd is not installed.
+ pbuilder-satisfydepends-dummy depends on cpio; however:
+  Package cpio is not installed.
+ pbuilder-satisfydepends-dummy depends on kernel-wedge; however:
+  Package kernel-wedge is not installed.
+ pbuilder-satisfydepends-dummy depends on kmod; however:
+  Package kmod is not installed.
+ pbuilder-satisfydepends-dummy depends on makedumpfile; however:
+  Package makedumpfile is not installed.
+ pbuilder-satisfydepends-dummy depends on libelf-dev; however:
+  Package libelf-dev is not installed.
+ pbuilder-satisfydepends-dummy depends on libnewt-dev; however:
+  Package libnewt-dev is not installed.
+ pbuilder-satisfydepends-dummy depends on libiberty-dev; however:
+  Package libiberty-dev is not installed.
+ pbuilder-satis
+pbuilder-satisfydepends-dummy is already installed at the requested version (0.invalid.0)
+pbuilder-satisfydepends-dummy is already installed at the requested version (0.invalid.0)
+The following NEW packages will be installed:
+  autoconf{a} automake{a} autotools-dev{a} bc{a} binutils-dev{a} bison{a} bsdmainutils{a} cpio{a} debhelper{a} dh-strip-nondeterminism{a} file{a} flex{a} fontconfig-config{a} 
+  fonts-dejavu-core{a} gawk{a} gettext{a} gettext-base{a} ghostscript{a} groff-base{a} gsfonts{a} intltool-debian{a} kernel-wedge{a} kmod{a} libarchive-zip-perl{a} libasprintf0v5{a} 
+  libaudit-dev{a} libavahi-client3{a} libavahi-common-data{a} libavahi-common3{a} libbison-dev{a} libcroco3{a} libcups2{a} libcupsfilters1{a} libcupsimage2{a} libdbus-1-3{a} 
+  libdw-dev{a} libdw1{a} libelf-dev{a} libelf1{a} libexpat1{a} libexpat1-dev{a} libffi6{a} libfile-stripnondeterminism-perl{a} libfl-dev{a} libfontconfig1{a} libfreetype6{a} 
+  libglib2.0-0{a} libgnutls30{a} libgs9{a} libgs9-common{a} libgssapi-krb5-2{a} libhogweed4{a} libiberty-dev{a} libicu55{a} libidn11{a} libijs-0.35{a} libjbig0{a} libjbig2dec0{a} 
+  libjpeg-turbo8{a} libjpeg8{a} libk5crypto3{a} libkeyutils1{a} libkrb5-3{a} libkrb5support0{a} liblcms2-2{a} liblzma-dev{a} liblzo2-2{a} libmagic1{a} libnettle6{a} libnewt-dev{a} 
+  libnewt0.52{a} libnuma-dev{a} libnuma1{a} libp11-kit0{a} libpaper1{a} libpci-dev{a} libpci3{a} libpipeline1{a} libpng12-0{a} libpng12-dev{a} libpopt0{a} libpython-dev{a} 
+  libpython-stdlib{a} libpython2.7{a} libpython2.7-dev{a} libpython2.7-minimal{a} libpython2.7-stdlib{a} libsigsegv2{a} libslang2{a} libslang2-dev{a} libssl-dev{a} libssl1.0.0{a} 
+  libtasn1-6{a} libtiff5{a} libtimedate-perl{a} libtool{a} libudev-dev{a} libunistring0{a} libunwind-dev{a} libunwind8{a} libunwind8-dev{a} libx11-6{a} libx11-data{a} libxau6{a} 
+  libxcb1{a} libxdmcp6{a} libxml2{a} libxpm4{a} m4{a} makedumpfile{a} man-db{a} mime-support{a} openssl{a} pkg-config{a} po-debconf{a} poppler-data{a} python{a} python-dev{a} 
+  python-minimal{a} python2.7{a} python2.7-dev{a} python2.7-minimal{a} rsync{a} sharutils{a} transfig{a} ucf{a} uuid-dev{a} x11-common{a} zlib1g-dev{a} 
+The following packages are RECOMMENDED but will NOT be installed:
+  crash curl dbus kexec-tools krb5-locales libasprintf-dev libfribidi0 libgettextpo-dev libglib2.0-data libltdl-dev libmail-sendmail-perl libpaper-utils libssl-doc netpbm 
+  shared-mime-info wget xdg-user-dirs xml-core 
+0 packages upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Need to get 23.0 MB/74.8 MB of archives. After unpacking 234 MB will be used.
+The following packages have unmet dependencies:
+ pbuilder-satisfydepends-dummy : Depends: dh-systemd which is a virtual package and is not provided by any available package.
+
+                                 Depends: xmlto which is a virtual package and is not provided by any available package.
+
+                                 Depends: docbook-utils which is a virtual package and is not provided by any available package.
+
+                                 Depends: asciidoc which is a virtual package and is not provided by any available package.
+
+                                 Depends: python-sphinx which is a virtual package and is not provided by any available package.
+
+                                 Depends: python-sphinx-rtd-theme which is a virtual package and is not provided by any available package.
+
+Unable to resolve dependencies!  Giving up...
+The following NEW packages will be installed:
+  autoconf{a} automake{a} autotools-dev{a} bc{a} binutils-dev{a} bison{a} bsdmainutils{a} cpio{a} debhelper{a} dh-strip-nondeterminism{a} file{a} flex{a} fontconfig-config{a} 
+  fonts-dejavu-core{a} gawk{a} gettext{a} gettext-base{a} ghostscript{a} groff-base{a} gsfonts{a} intltool-debian{a} kernel-wedge{a} kmod{a} libarchive-zip-perl{a} libasprintf0v5{a} 
+  libaudit-dev{a} libavahi-client3{a} libavahi-common-data{a} libavahi-common3{a} libbison-dev{a} libcroco3{a} libcups2{a} libcupsfilters1{a} libcupsimage2{a} libdbus-1-3{a} 
+  libdw-dev{a} libdw1{a} libelf-dev{a} libelf1{a} libexpat1{a} libexpat1-dev{a} libffi6{a} libfile-stripnondeterminism-perl{a} libfl-dev{a} libfontconfig1{a} libfreetype6{a} 
+  libglib2.0-0{a} libgnutls30{a} libgs9{a} libgs9-common{a} libgssapi-krb5-2{a} libhogweed4{a} libiberty-dev{a} libicu55{a} libidn11{a} libijs-0.35{a} libjbig0{a} libjbig2dec0{a} 
+  libjpeg-turbo8{a} libjpeg8{a} libk5crypto3{a} libkeyutils1{a} libkrb5-3{a} libkrb5support0{a} liblcms2-2{a} liblzma-dev{a} liblzo2-2{a} libmagic1{a} libnettle6{a} libnewt-dev{a} 
+  libnewt0.52{a} libnuma-dev{a} libnuma1{a} libp11-kit0{a} libpaper1{a} libpci-dev{a} libpci3{a} libpipeline1{a} libpng12-0{a} libpng12-dev{a} libpopt0{a} libpython-dev{a} 
+  libpython-stdlib{a} libpython2.7{a} libpython2.7-dev{a} libpython2.7-minimal{a} libpython2.7-stdlib{a} libsigsegv2{a} libslang2{a} libslang2-dev{a} libssl-dev{a} libssl1.0.0{a} 
+  libtasn1-6{a} libtiff5{a} libtimedate-perl{a} libtool{a} libudev-dev{a} libunistring0{a} libunwind-dev{a} libunwind8{a} libunwind8-dev{a} libx11-6{a} libx11-data{a} libxau6{a} 
+  libxcb1{a} libxdmcp6{a} libxml2{a} libxpm4{a} m4{a} makedumpfile{a} man-db{a} mime-support{a} openssl{a} pkg-config{a} po-debconf{a} poppler-data{a} python{a} python-dev{a} 
+  python-minimal{a} python2.7{a} python2.7-dev{a} python2.7-minimal{a} rsync{a} sharutils{a} transfig{a} ucf{a} uuid-dev{a} x11-common{a} zlib1g-dev{a} 
+The following packages are RECOMMENDED but will NOT be installed:
+  crash curl dbus kexec-tools krb5-locales libasprintf-dev libfribidi0 libgettextpo-dev libglib2.0-data libltdl-dev libmail-sendmail-perl libpaper-utils libssl-doc netpbm 
+  shared-mime-info wget xdg-user-dirs xml-core 
+0 packages upgraded, 129 newly installed, 0 to remove and 0 not upgraded.
+Need to get 23.0 MB/74.8 MB of archives. After unpacking 234 MB will be used.
+Abort.
+E: pbuilder-satisfydepends failed.
+I: Copying back the cached apt archive contents
+I: unmounting /usr/local/mydebs/ filesystem
+I: unmounting dev/pts filesystem
+I: unmounting run/shm filesystem
+I: unmounting proc filesystem
+I: cleaning the build env 
+I: removing directory /var/cache/pbuilder/build/7504 and its subdirectories
+```
+
 ### Debuild
 
 > GA = General Availability
