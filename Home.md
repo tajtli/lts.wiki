@@ -125,6 +125,10 @@ user@workstation:~/ubuntu-bionic$ sudo dpkg -i ../linux-image-4.18.20-custom-hwe
 ## Linux Kernel Ubuntu Bionic HWE Build Sources
 
 ```sh
+user@workstation:~/$ sudo apt-get install build-essential
+```
+
+```sh
 user@workstation:~/starlingx/kernel/ubuntu$ sudo apt-get source linux-source-4.15.0
 Reading package lists... Done
 Picking 'linux-hwe' as source package instead of 'linux-source-4.15.0'
